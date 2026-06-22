@@ -1,0 +1,31 @@
+; comments start with ;
+; empty lines will be ignored
+
+; special commands for controlling the script are:
+;   ++open_conn()               # open connection to cobrite with the parameters passed in the call
+;   ++close_conn()              # close connection to cobrite
+;   ++sleep(time)               # sleep, <time> in seconds
+;   ++seed(number)              # seed RNG with <number>
+
+; substitution commands
+;   $rand(min, max, precision)  # returns a random number between <min> and <max> with <precision> decimal places
+
+;   example: WAV 1,1,1,$rand(1550, 1660, 0)  -> evaluates to (for example) WAV 1,1,1,1558
+
+; python idp_script.py -a 192.168.0.1 file commands.txt
+
+
+; ===============
+; LASER 1
+; ===============
+
+++open_conn()
+*IDN?               ; ask the device for its ID
+POW 1, 1, 1, 11.5
+WAV? 1, 1, 1
+STAT 1, 1, 1, 1
+CONF? 1, 1, 1
+STAT 1, 1, 1, 1
+CONF? 1, 1, 1
+++close_conn()
+++sleep(1)
